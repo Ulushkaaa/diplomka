@@ -37,9 +37,9 @@ export default function TeaserPage() {
           🔒 {vacancies.length} вакансий доступно — войдите для просмотра
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {vacancies.map(v => (
-            <VacancyCard key={v._id} vacancy={v} blurred />
-          ))}
+            {vacancies.slice(0, 3).map(v => (
+                <VacancyCard key={v._id} vacancy={v} blurred />
+            ))}
         </div>
         <div className="mt-8 text-center">
           <button onClick={() => navigate('/register')} className="btn-primary px-10 py-3 text-base">

@@ -45,7 +45,7 @@ export default function ProfileEditPage() {
   ]
 
   return (
-    <div className="max-w-lg mx-auto px-4 py-6">
+    <div className="px-4 py-6">
       <button onClick={() => navigate(-1)} className="text-sm text-gray-500 hover:text-indigo-600 mb-4">← Назад</button>
       <div className="bg-white rounded-2xl border border-gray-100 p-6">
         <h1 className="text-xl font-bold text-gray-800 mb-5">Редактировать профиль</h1>

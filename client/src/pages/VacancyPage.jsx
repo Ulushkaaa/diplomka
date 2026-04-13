@@ -35,7 +35,7 @@ export default function VacancyPage() {
   if (!vacancy) return null
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-6">
+    <div className="px-4 py-6">
       <button onClick={() => navigate(-1)} className="text-sm text-gray-500 hover:text-indigo-600 mb-4 flex items-center gap-1">
         ← Назад
       </button>

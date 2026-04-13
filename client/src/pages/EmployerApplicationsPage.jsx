@@ -26,7 +26,7 @@ export default function EmployerApplicationsPage() {
   if (loading) return <div className="text-center py-20 text-gray-400">Загрузка...</div>
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-6">
+    <div className="px-4 py-6">
       <h1 className="text-xl font-bold text-gray-800 mb-4">📋 Отклики на вакансии</h1>
       {apps.length === 0 ? (
         <div className="text-center text-gray-400 py-10">Откликов пока нет</div>

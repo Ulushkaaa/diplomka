@@ -20,7 +20,7 @@ export default function ProfilePage() {
   const initial = profile.name?.[0]?.toUpperCase() || '?'
 
   return (
-    <div className="max-w-lg mx-auto px-4 py-6">
+    <div className="px-4 py-6">
       <div className="bg-white rounded-2xl border border-gray-100 p-6 fade-in">
         <div className="flex items-center gap-4 mb-6">
           <div className="w-16 h-16 rounded-full bg-indigo-600 flex items-center justify-center text-white text-2xl font-bold">

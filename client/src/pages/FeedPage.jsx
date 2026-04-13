@@ -25,7 +25,7 @@ export default function FeedPage() {
   const cities = ['Бишкек', 'Ош', 'Jalal-Abad']
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-6">
+    <div className="px-4 py-6">
       <div className="flex items-center justify-between mb-4">
         <h1 className="text-xl font-bold text-gray-800">Вакансии</h1>
         {user?.role === 'employer' && (
