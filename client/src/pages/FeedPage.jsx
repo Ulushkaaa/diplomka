@@ -22,7 +22,7 @@ export default function FeedPage() {
 
   useEffect(() => { load() }, [])
 
-  const cities = ['Бишкек', 'Ош', 'Jalal-Abad']
+  const cities = ['Бишкек', 'Ош', 'Каракол', 'Джалал-Абад']
 
   return (
     <div className="px-4 py-6">

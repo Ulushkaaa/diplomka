@@ -29,7 +29,7 @@ export default function RegisterPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-white flex items-center justify-center px-4">
       <div className="bg-white rounded-2xl shadow-lg p-8 w-full max-w-sm">
-        <div className="text-2xl font-bold text-indigo-600 mb-1">JobMap</div>
+        <div className="text-2xl font-bold text-indigo-600 mb-1">РАБОТА KG</div>
         <h1 className="text-xl font-semibold text-gray-800 mb-6">Регистрация</h1>
         {error && <div className="bg-red-50 text-red-600 text-sm p-3 rounded-lg mb-4">{error}</div>}
         <form onSubmit={handleSubmit} className="space-y-4">

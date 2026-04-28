@@ -19,7 +19,7 @@ export default function TeaserPage() {
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-white">
       {/* Hero */}
       <div className="text-center py-12 px-4">
-        <div className="text-4xl font-bold text-indigo-700 mb-2">JobMap</div>
+        <div className="text-4xl font-bold text-indigo-700 mb-2">РАБОТА KG</div>
         <p className="text-xl text-gray-600 mb-6">Найди работу мечты в Кыргызстане</p>
         <div className="flex gap-3 justify-center flex-wrap">
           <button onClick={() => navigate('/login')} className="btn-primary px-8 py-3 text-base">

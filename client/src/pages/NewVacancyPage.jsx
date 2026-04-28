@@ -50,7 +50,7 @@ export default function NewVacancyPage() {
             { key: 'title', label: 'Должность *', placeholder: 'Frontend Developer' },
             { key: 'company', label: 'Компания *', placeholder: 'ООО "Пример"' },
             { key: 'city', label: 'Город', placeholder: 'Бишкек' },
-            { key: 'salary', label: 'Зарплата (₸)', placeholder: '80000', type: 'number' },
+            { key: 'salary', label: 'Зарплата (KGS)', placeholder: '80000', type: 'number' },
             { key: 'tags', label: 'Теги (через запятую)', placeholder: 'React, Node.js' },
           ].map(f => (
             <div key={f.key}>

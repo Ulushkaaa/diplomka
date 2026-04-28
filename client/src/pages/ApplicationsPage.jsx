@@ -5,6 +5,7 @@ import api from '../api'
 
 const statusLabel = { APPLIED: '📤 Отправлен', REJECTED: '❌ Отклонено' }
 const statusColor = { APPLIED: 'bg-blue-50 text-blue-700', REJECTED: 'bg-red-50 text-red-600' }
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000
 
 export default function ApplicationsPage() {
   const [apps, setApps] = useState([])
@@ -12,7 +13,13 @@ export default function ApplicationsPage() {
   const navigate = useNavigate()
 
   useEffect(() => {
-    api.get('/applications/my').then(r => setApps(r.data)).catch(() => {}).finally(() => setLoading(false))
+    const load = () => {
+      api.get('/applications/my').then(r => setApps(r.data)).catch(() => {}).finally(() => setLoading(false))
+    }
+
+    load()
+    const intervalId = setInterval(load, WEEK_MS)
+    return () => clearInterval(intervalId)
   }, [])
 
   if (loading) return <div className="text-center py-20 text-gray-400">Загрузка...</div>
@@ -37,7 +44,7 @@ export default function ApplicationsPage() {
                   </h3>
                   <p className="text-sm text-gray-500">{app.vacancy?.company} · {app.vacancy?.city}</p>
                   {app.vacancy?.salary && (
-                    <p className="text-sm text-indigo-600 font-medium">{app.vacancy.salary.toLocaleString()} ₸</p>
+                    <p className="text-sm text-indigo-600 font-medium">{app.vacancy.salary.toLocaleString()} KGS</p>
                   )}
                 </div>
                 <span className={`text-xs px-2 py-1 rounded-full shrink-0 ${statusColor[app.status]}`}>

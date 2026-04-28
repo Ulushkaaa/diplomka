@@ -32,8 +32,8 @@ export default function MapPage() {
       </div>
       <div className="flex-1">
         <MapContainer
-          center={[41.5, 74.0]}
-          zoom={7}
+          center={[41.3, 75.8]}
+          zoom={6}
           style={{ height: '100%', width: '100%' }}
         >
           <TileLayer
@@ -46,7 +46,7 @@ export default function MapPage() {
                 <div className="min-w-[160px]">
                   <p className="font-semibold text-sm">{v.title}</p>
                   <p className="text-xs text-gray-500">{v.company}</p>
-                  {v.salary && <p className="text-xs text-indigo-600 font-medium">{v.salary.toLocaleString()} ₸</p>}
+                  {v.salary && <p className="text-xs text-indigo-600 font-medium">{v.salary.toLocaleString()} KGS</p>}
                   <button
                     onClick={() => navigate(`/app/vacancies/${v._id}`)}
                     className="mt-2 text-xs text-indigo-600 underline"

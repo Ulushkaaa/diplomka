@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import api from '../api'
 
 const statusColor = { APPLIED: 'bg-blue-50 text-blue-700', REJECTED: 'bg-red-50 text-red-600' }
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000
 
 export default function EmployerApplicationsPage() {
   const [apps, setApps] = useState([])
@@ -11,7 +12,13 @@ export default function EmployerApplicationsPage() {
   const navigate = useNavigate()
 
   useEffect(() => {
-    api.get('/applications/employer').then(r => setApps(r.data)).catch(() => {}).finally(() => setLoading(false))
+    const load = () => {
+      api.get('/applications/employer').then(r => setApps(r.data)).catch(() => {}).finally(() => setLoading(false))
+    }
+
+    load()
+    const intervalId = setInterval(load, WEEK_MS)
+    return () => clearInterval(intervalId)
   }, [])
 
   const reject = async (id) => {

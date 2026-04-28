@@ -23,7 +23,7 @@ export default function AppLayout() {
       {/* Top header - desktop */}
       <header className="hidden md:flex items-center justify-between px-6 py-3 bg-white border-b border-gray-200 sticky top-0 z-40">
         <div className="flex items-center gap-2">
-          <span className="text-2xl font-bold text-indigo-600">JobMap</span>
+          <span className="text-2xl font-bold text-indigo-600">РАБОТА KG</span>
           <span className="text-gray-400 text-sm">Карьерные вакансии</span>
         </div>
         <nav className="flex gap-1">
@@ -69,7 +69,7 @@ export default function AppLayout() {
 
       {/* Mobile header */}
       <header className="md:hidden flex items-center justify-between px-4 py-3 bg-white border-b border-gray-200 sticky top-0 z-40">
-        <span className="text-xl font-bold text-indigo-600">JobMap</span>
+        <span className="text-xl font-bold text-indigo-600">РАБОТА KG</span>
         <div className="flex items-center gap-2">
           <span className="text-xs text-gray-500">{user?.name}</span>
           <button onClick={handleLogout} className="text-xs text-gray-400">Выйти</button>

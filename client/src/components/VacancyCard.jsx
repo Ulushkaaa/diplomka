@@ -17,7 +17,7 @@ export default function VacancyCard({ vacancy, blurred = false }) {
         <div className={`text-right shrink-0 ${blurred ? 'blur-sm select-none' : ''}`}>
           {vacancy.salary && (
             <span className="text-indigo-600 font-semibold text-sm">
-              {vacancy.salary.toLocaleString()} ₸
+              {vacancy.salary.toLocaleString()} KGS
             </span>
           )}
         </div>

@@ -1,4 +1,4 @@
-# JobMap — MVP карьерного портала
+# РАБОТА KG — MVP карьерного портала
 
 Веб-приложение для поиска вакансий в Кыргызстане. Роли: **кандидат** и **работодатель**.
 
@@ -34,6 +34,12 @@ npm run install:all
 MONGO_URI=mongodb://localhost:27017/jobmap
 JWT_SECRET=supersecretkey123
 PORT=5000
+GOOGLE_CLIENT_ID=your-google-oauth-client-id.apps.googleusercontent.com
+```
+
+И добавьте `client/.env`:
+```
+VITE_GOOGLE_CLIENT_ID=your-google-oauth-client-id.apps.googleusercontent.com
 ```
 
 ### 4. Заполнить базу тестовыми данными
@@ -44,7 +50,7 @@ npm run seed
 
 Это создаст:
 - 6 пользователей (3 кандидата, 3 работодателя)
-- 10 вакансий (часть с координатами)
+- 32 вакансии (включая Бишкек, Ош, Каракол и другие города)
 - 8 откликов
 - 4 чата
 - 12 сообщений

@@ -47,7 +47,7 @@ export default function VacancyPage() {
           </div>
           {vacancy.salary && (
             <div className="text-right shrink-0">
-              <span className="text-xl font-bold text-indigo-600">{vacancy.salary.toLocaleString()} ₸</span>
+              <span className="text-xl font-bold text-indigo-600">{vacancy.salary.toLocaleString()} KGS</span>
               <p className="text-xs text-gray-400">в месяц</p>
             </div>
           )}

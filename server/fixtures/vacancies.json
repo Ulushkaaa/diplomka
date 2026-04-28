@@ -95,5 +95,225 @@
     "salary": 65000,
     "tags": ["Linux", "Networking", "Security"],
     "employerIndex": 2
+  },
+  {
+    "title": "Менеджер по туризму",
+    "company": "IssykKul Travel",
+    "description": "Туроператор в Караколе ищет менеджера по туризму. Работа с клиентами, бронированиями и партнерами.",
+    "city": "Каракол",
+    "salary": 55000,
+    "tags": ["Туризм", "Продажи", "Клиенты"],
+    "employerIndex": 1,
+    "coordinates": { "lat": 42.4907, "lng": 78.3936 }
+  },
+  {
+    "title": "Бариста",
+    "company": "Coffee Karakol",
+    "description": "Кофейня в центре Каракола ищет бариста. Гибкий график, обучение на месте, дружная команда.",
+    "city": "Каракол",
+    "salary": 40000,
+    "tags": ["Сервис", "Кофе", "Обслуживание"],
+    "employerIndex": 0,
+    "coordinates": { "lat": 42.4938, "lng": 78.3928 }
+  },
+  {
+    "title": "Менеджер отеля",
+    "company": "Hyatt Regency Bishkek",
+    "description": "Управление операционной деятельностью отеля: контроль сервиса, координация смен и взаимодействие с гостями. Опыт в гостиничном бизнесе от 2 лет.",
+    "city": "Бишкек",
+    "salary": 85000,
+    "tags": ["Hotel", "Hospitality", "Management"],
+    "employerIndex": 2,
+    "coordinates": { "lat": 42.8762, "lng": 74.6058 }
+  },
+  {
+    "title": "Администратор ресторана",
+    "company": "Navat",
+    "description": "Организация работы зала, контроль персонала, решение вопросов гостей и работа с кассовой дисциплиной.",
+    "city": "Ош",
+    "salary": 60000,
+    "tags": ["Ресторан", "Сервис", "Администрирование"],
+    "employerIndex": 1,
+    "coordinates": { "lat": 40.5305, "lng": 72.7997 }
+  },
+  {
+    "title": "Реализатор в магазин",
+    "company": "Globus",
+    "description": "Консультирование покупателей, выкладка товара и контроль остатков. График сменный, обучение на месте.",
+    "city": "Бишкек",
+    "salary": 38000,
+    "tags": ["Продажи", "Ритейл", "Клиенты"],
+    "employerIndex": 0,
+    "coordinates": { "lat": 42.8691, "lng": 74.5881 }
+  },
+  {
+    "title": "Рекрутер",
+    "company": "Sky Mobile (Beeline Кыргызстан)",
+    "description": "Поиск и подбор персонала, проведение интервью, взаимодействие с руководителями команд и ведение воронки найма.",
+    "city": "Бишкек",
+    "salary": 70000,
+    "tags": ["HR", "Recruitment", "Interview"],
+    "employerIndex": 2,
+    "coordinates": { "lat": 42.8737, "lng": 74.6032 }
+  },
+  {
+    "title": "Преподаватель IT",
+    "company": "Кыргызско-Российский Славянский Университет",
+    "description": "Проведение практических занятий по веб-разработке, подготовка учебных материалов и проверка проектных работ студентов.",
+    "city": "Бишкек",
+    "salary": 65000,
+    "tags": ["Education", "IT", "Teaching"],
+    "employerIndex": 1,
+    "coordinates": { "lat": 42.8754, "lng": 74.6039 }
+  },
+  {
+    "title": "Руководитель производства",
+    "company": "Шоро",
+    "description": "Планирование производственных процессов, контроль качества и сроков выпуска продукции, управление сменным персоналом.",
+    "city": "Бишкек",
+    "salary": 120000,
+    "tags": ["Production", "Operations", "Leadership"],
+    "employerIndex": 0,
+    "coordinates": { "lat": 42.8615, "lng": 74.5691 }
+  },
+  {
+    "title": "Графический дизайнер",
+    "company": "MadDevs",
+    "description": "Разработка визуальных материалов для digital-кампаний: баннеры, соцсети, презентации. Владение Figma/Adobe обязательно.",
+    "city": "Бишкек",
+    "salary": 60000,
+    "tags": ["Design", "Figma", "Adobe"],
+    "employerIndex": 2,
+    "coordinates": { "lat": 42.8722, "lng": 74.5951 }
+  },
+  {
+    "title": "SMM менеджер",
+    "company": "Kulikov",
+    "description": "Ведение социальных сетей бренда, контент-план, анализ охватов и запуск промо-активностей вместе с маркетинг-командой.",
+    "city": "Бишкек",
+    "salary": 55000,
+    "tags": ["SMM", "Content", "Marketing"],
+    "employerIndex": 1,
+    "coordinates": { "lat": 42.8781, "lng": 74.6112 }
+  },
+  {
+    "title": "Управляющий директор",
+    "company": "Dos-Credobank",
+    "description": "Стратегическое управление филиальной сетью, контроль финансовых показателей и операционных KPI, развитие команды руководителей.",
+    "city": "Бишкек",
+    "salary": 180000,
+    "tags": ["Executive", "Strategy", "Finance"],
+    "employerIndex": 0,
+    "coordinates": { "lat": 42.8768, "lng": 74.6071 }
+  },
+  {
+    "title": "HR менеджер",
+    "company": "DemirBank",
+    "description": "Сопровождение жизненного цикла сотрудников: адаптация, оценка, обучение, корпоративные инициативы и HR-аналитика.",
+    "city": "Бишкек",
+    "salary": 80000,
+    "tags": ["HR", "People", "Operations"],
+    "employerIndex": 2,
+    "coordinates": { "lat": 42.8748, "lng": 74.6009 }
+  },
+  {
+    "title": "Турагент",
+    "company": "Kompanion Travel",
+    "description": "Подбор и оформление туров по Кыргызстану и за рубеж, консультирование клиентов и сопровождение бронирований.",
+    "city": "Каракол",
+    "salary": 50000,
+    "tags": ["Tourism", "Sales", "CRM"],
+    "employerIndex": 1,
+    "coordinates": { "lat": 42.4919, "lng": 78.396 }
+  },
+  {
+    "title": "Гид",
+    "company": "Destination Karakol",
+    "description": "Проведение экскурсионных туров для локальных и иностранных туристов, работа по маршрутам Иссык-Кульского региона.",
+    "city": "Каракол",
+    "salary": 45000,
+    "tags": ["Tourism", "Guide", "Languages"],
+    "employerIndex": 0,
+    "coordinates": { "lat": 42.4929, "lng": 78.4018 }
+  },
+  {
+    "title": "Кредитный специалист",
+    "company": "Optima Bank",
+    "description": "Консультирование клиентов по кредитным продуктам, проверка документов, оформление заявок и сопровождение портфеля.",
+    "city": "Ош",
+    "salary": 65000,
+    "tags": ["Banking", "Credit", "Clients"],
+    "employerIndex": 2,
+    "coordinates": { "lat": 40.5268, "lng": 72.8041 }
+  },
+  {
+    "title": "Электрик-механик",
+    "company": "Kumtor Gold Company",
+    "description": "Техническое обслуживание промышленного оборудования, диагностика неисправностей и ремонт электрических узлов.",
+    "city": "Балыкчы",
+    "salary": 95000,
+    "tags": ["Engineering", "Electric", "Maintenance"],
+    "employerIndex": 1,
+    "coordinates": { "lat": 42.4566, "lng": 76.1861 }
+  },
+  {
+    "title": "Бухгалтер",
+    "company": "Кыргыз Почтасы",
+    "description": "Ведение первичной документации, подготовка отчетности, контроль взаиморасчетов и участие в закрытии месяца.",
+    "city": "Бишкек",
+    "salary": 70000,
+    "tags": ["Accounting", "1C", "Finance"],
+    "employerIndex": 0,
+    "coordinates": { "lat": 42.876, "lng": 74.5889 }
+  },
+  {
+    "title": "Водитель",
+    "company": "Yandex Go Кыргызстан",
+    "description": "Перевозка пассажиров по городским маршрутам, соблюдение стандартов сервиса и безопасности, сменный график.",
+    "city": "Ош",
+    "salary": 50000,
+    "tags": ["Transport", "Logistics", "Service"],
+    "employerIndex": 2,
+    "coordinates": { "lat": 40.5352, "lng": 72.8063 }
+  },
+  {
+    "title": "Ассистент операционного директора",
+    "company": "Megacom",
+    "description": "Поддержка операционного блока: подготовка отчетов, контроль исполнения задач подразделений, координация встреч.",
+    "city": "Бишкек",
+    "salary": 75000,
+    "tags": ["Operations", "Assistant", "Reporting"],
+    "employerIndex": 1,
+    "coordinates": { "lat": 42.8712, "lng": 74.5972 }
+  },
+  {
+    "title": "Помощник маркетолога",
+    "company": "O! Store",
+    "description": "Поддержка маркетинговых кампаний, сбор статистики, подготовка креативов и координация подрядчиков.",
+    "city": "Бишкек",
+    "salary": 45000,
+    "tags": ["Marketing", "Junior", "Analytics"],
+    "employerIndex": 0,
+    "coordinates": { "lat": 42.8731, "lng": 74.5947 }
+  },
+  {
+    "title": "Маркетолог",
+    "company": "KICB",
+    "description": "Планирование и реализация маркетинговой стратегии, анализ рынка, управление digital-каналами и performance-кампаниями.",
+    "city": "Бишкек",
+    "salary": 90000,
+    "tags": ["Marketing", "Strategy", "Digital"],
+    "employerIndex": 2,
+    "coordinates": { "lat": 42.8788, "lng": 74.6051 }
+  },
+  {
+    "title": "Оператор в колл-центр",
+    "company": "Nur Telecom (O!)",
+    "description": "Обработка входящих звонков, консультация абонентов по услугам связи, фиксация обращений в CRM-системе.",
+    "city": "Джалал-Абад",
+    "salary": 42000,
+    "tags": ["Call Center", "Support", "CRM"],
+    "employerIndex": 1,
+    "coordinates": { "lat": 40.9333, "lng": 73.0 }
   }
 ]
