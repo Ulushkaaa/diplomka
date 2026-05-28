@@ -19,8 +19,9 @@ export default function MapPage() {
   const navigate = useNavigate()
 
   useEffect(() => {
-    api.get('/vacancies').then(r => {
-      setVacancies(r.data.filter(v => v.coordinates?.lat && v.coordinates?.lng))
+    api.get('/vacancies', { params: { limit: 200 } }).then(r => {
+      const list = r.data?.data || []
+      setVacancies(list.filter(v => v.coordinates?.lat && v.coordinates?.lng))
     }).catch(() => {})
   }, [])
 

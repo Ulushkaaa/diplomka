@@ -12,7 +12,9 @@ export default function TeaserPage() {
 
   useEffect(() => {
     if (token) { navigate('/app/feed'); return; }
-    api.get('/vacancies').then(r => setVacancies(r.data.slice(0, 8))).catch(() => {})
+    api.get('/vacancies', { params: { limit: 8 } })
+      .then(r => setVacancies((r.data?.data || []).slice(0, 8)))
+      .catch(() => {})
   }, [token])
 
   return (

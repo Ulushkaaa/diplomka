@@ -55,11 +55,22 @@ export default function AppLayout() {
               }>➕ Вакансия</NavLink>
             </>
           )}
+          {user?.role === 'admin' && (
+            <NavLink to="/admin" className={({ isActive }) =>
+              `px-4 py-2 rounded-lg text-sm font-medium transition-colors ${isActive ? 'bg-indigo-50 text-indigo-600' : 'text-gray-600 hover:bg-gray-100'}`
+            }>🛠️ Admin</NavLink>
+          )}
         </nav>
         <div className="flex items-center gap-3">
           <span className="text-sm text-gray-600">{user?.name}</span>
-          <span className={`text-xs px-2 py-0.5 rounded-full ${user?.role === 'employer' ? 'bg-purple-100 text-purple-700' : 'bg-green-100 text-green-700'}`}>
-            {user?.role === 'employer' ? 'Работодатель' : 'Кандидат'}
+          <span className={`text-xs px-2 py-0.5 rounded-full ${
+            user?.role === 'employer'
+              ? 'bg-purple-100 text-purple-700'
+              : user?.role === 'admin'
+                ? 'bg-gray-100 text-gray-700'
+                : 'bg-green-100 text-green-700'
+          }`}>
+            {user?.role === 'employer' ? 'Работодатель' : user?.role === 'admin' ? 'Админ' : 'Кандидат'}
           </span>
           <button onClick={handleLogout} className="text-sm text-gray-500 hover:text-red-500 transition-colors">
             Выйти

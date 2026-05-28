@@ -5,4 +5,6 @@
   { "name": "Кайрат Жумалиев", "email": "kairat@mail.com", "password": "pass1234", "role": "employer", "city": "Бишкек" },
   { "name": "Гүлнара Султанова", "email": "gulnara@mail.com", "password": "pass1234", "role": "employer", "city": "Ош" },
   { "name": "Алмаз Токтосунов", "email": "almaz@mail.com", "password": "pass1234", "role": "employer", "city": "Бишкек" }
+  ,
+  { "name": "Admin", "email": "admin@mail.com", "password": "pass1234", "role": "admin", "adminRole": "super_admin", "city": "Бишкек" }
 ]
