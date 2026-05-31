@@ -4,7 +4,10 @@
   { "name": "Нурзат Мамытова", "email": "nurzat@mail.com", "password": "pass1234", "role": "candidate", "city": "Бишкек", "skills": ["UI/UX", "Figma", "Photoshop"], "phone": "+996 700 555 666" },
   { "name": "Кайрат Жумалиев", "email": "kairat@mail.com", "password": "pass1234", "role": "employer", "city": "Бишкек" },
   { "name": "Гүлнара Султанова", "email": "gulnara@mail.com", "password": "pass1234", "role": "employer", "city": "Ош" },
-  { "name": "Алмаз Токтосунов", "email": "almaz@mail.com", "password": "pass1234", "role": "employer", "city": "Бишкек" }
-  ,
-  { "name": "Admin", "email": "admin@mail.com", "password": "pass1234", "role": "admin", "adminRole": "super_admin", "city": "Бишкек" }
+  { "name": "Алмаз Токтосунов", "email": "almaz@mail.com", "password": "pass1234", "role": "employer", "city": "Бишкек" },
+  { "name": "Super Admin", "email": "admin@mail.com", "password": "pass1234", "role": "admin", "adminRole": "super_admin", "city": "Бишкек" },
+  { "name": "Moderator User", "email": "moderator@mail.com", "password": "pass1234", "role": "admin", "adminRole": "moderator", "city": "Бишкек" },
+  { "name": "Support User", "email": "support@mail.com", "password": "pass1234", "role": "admin", "adminRole": "support", "city": "Бишкек" },
+  { "name": "Finance User", "email": "finance@mail.com", "password": "pass1234", "role": "admin", "adminRole": "finance", "city": "Бишкек" },
+  { "name": "Content Manager", "email": "content@mail.com", "password": "pass1234", "role": "admin", "adminRole": "content_manager", "city": "Бишкек" }
 ]

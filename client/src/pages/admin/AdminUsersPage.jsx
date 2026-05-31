@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import api from '../../api'
+import { useAdmin } from '../../context/AdminContext'
 
 export default function AdminUsersPage() {
+  const { can } = useAdmin()
   const [role, setRole] = useState('employer')
   const [q, setQ] = useState('')
   const [items, setItems] = useState([])
@@ -81,15 +84,18 @@ export default function AdminUsersPage() {
                   </td>
                   <td className="px-4 py-3 text-right">
                     <div className="flex justify-end gap-2 flex-wrap">
-                      {!u.banned ? (
+                      <Link to={`/admin/users/${u._id}`} className="text-xs text-indigo-600 hover:underline px-2 py-1.5">Профиль</Link>
+                      {can('users.ban') && !u.banned ? (
                         <button onClick={() => act(u._id, 'ban')} className="text-xs bg-red-50 text-red-700 hover:bg-red-100 px-3 py-1.5 rounded-lg">Ban</button>
-                      ) : (
+                      ) : can('users.ban') ? (
                         <button onClick={() => act(u._id, 'unban')} className="text-xs bg-gray-100 text-gray-700 hover:bg-gray-200 px-3 py-1.5 rounded-lg">Unban</button>
-                      )}
-                      {!u.verified && (
+                      ) : null}
+                      {can('users.verify') && !u.verified && (
                         <button onClick={() => act(u._id, 'verify')} className="text-xs bg-green-50 text-green-700 hover:bg-green-100 px-3 py-1.5 rounded-lg">Verify</button>
                       )}
-                      <button onClick={() => act(u._id, 'softDelete')} className="text-xs bg-gray-50 text-gray-700 hover:bg-gray-100 px-3 py-1.5 rounded-lg">Soft delete</button>
+                      {can('users.ban') && (
+                        <button onClick={() => act(u._id, 'softDelete')} className="text-xs bg-gray-50 text-gray-700 hover:bg-gray-100 px-3 py-1.5 rounded-lg">Soft delete</button>
+                      )}
                     </div>
                   </td>
                 </tr>

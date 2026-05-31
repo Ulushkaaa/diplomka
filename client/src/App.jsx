@@ -7,6 +7,7 @@ import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import AppLayout from './components/AppLayout'
 import AdminLayout from './components/AdminLayout'
+import AdminRoute from './components/AdminRoute'
 import FeedPage from './pages/FeedPage'
 import VacancyPage from './pages/VacancyPage'
 import MapPage from './pages/MapPage'
@@ -20,9 +21,13 @@ import NewVacancyPage from './pages/NewVacancyPage'
 
 import AdminDashboardPage from './pages/admin/AdminDashboardPage'
 import AdminUsersPage from './pages/admin/AdminUsersPage'
+import AdminUserDetailPage from './pages/admin/AdminUserDetailPage'
 import AdminVacanciesPage from './pages/admin/AdminVacanciesPage'
+import AdminResumesPage from './pages/admin/AdminResumesPage'
+import AdminReportsPage from './pages/admin/AdminReportsPage'
+import AdminReferencesPage from './pages/admin/AdminReferencesPage'
+import AdminNotificationsPage from './pages/admin/AdminNotificationsPage'
 import AdminAuditPage from './pages/admin/AdminAuditPage'
-import PlaceholderAdminPage from './pages/admin/PlaceholderAdminPage'
 
 function RequireAuth({ children }) {
   const token = useAuthStore(s => s.token)
@@ -58,13 +63,15 @@ export default function App() {
 
       <Route path="/admin" element={<RequireAuth><RequireAdmin><AdminLayout /></RequireAdmin></RequireAuth>}>
         <Route index element={<Navigate to="dashboard" replace />} />
-        <Route path="dashboard" element={<AdminDashboardPage />} />
-        <Route path="users" element={<AdminUsersPage />} />
-        <Route path="vacancies" element={<AdminVacanciesPage />} />
-        <Route path="reports" element={<PlaceholderAdminPage title="Reports & Abuse" />} />
-        <Route path="audit" element={<AdminAuditPage />} />
-        <Route path="references" element={<PlaceholderAdminPage title="Category Management" />} />
-        <Route path="notifications" element={<PlaceholderAdminPage title="Notifications Center" />} />
+        <Route path="dashboard" element={<AdminRoute permission="dashboard.view"><AdminDashboardPage /></AdminRoute>} />
+        <Route path="users" element={<AdminRoute permission="users.view"><AdminUsersPage /></AdminRoute>} />
+        <Route path="users/:id" element={<AdminRoute permission="users.view"><AdminUserDetailPage /></AdminRoute>} />
+        <Route path="vacancies" element={<AdminRoute permission="vacancies.view"><AdminVacanciesPage /></AdminRoute>} />
+        <Route path="resumes" element={<AdminRoute permission="resumes.view"><AdminResumesPage /></AdminRoute>} />
+        <Route path="reports" element={<AdminRoute permission="reports.view"><AdminReportsPage /></AdminRoute>} />
+        <Route path="references" element={<AdminRoute permission="references.manage"><AdminReferencesPage /></AdminRoute>} />
+        <Route path="notifications" element={<AdminRoute permission="notifications.manage"><AdminNotificationsPage /></AdminRoute>} />
+        <Route path="audit" element={<AdminRoute permission="audit.view"><AdminAuditPage /></AdminRoute>} />
       </Route>
     </Routes>
   )

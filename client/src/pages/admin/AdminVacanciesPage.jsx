@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import api from '../../api'
+import { useAdmin } from '../../context/AdminContext'
 
 export default function AdminVacanciesPage() {
+  const { can } = useAdmin()
   const [status, setStatus] = useState('pending')
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(true)
@@ -73,13 +75,13 @@ export default function AdminVacanciesPage() {
                   )}
                 </div>
                 <div className="flex gap-2 flex-wrap">
-                  {v.status === 'pending' && (
+                  {can('vacancies.moderate') && v.status === 'pending' && (
                     <>
                       <button onClick={() => approve(v._id)} className="text-xs bg-green-50 text-green-700 hover:bg-green-100 px-3 py-1.5 rounded-lg">Approve</button>
                       <button onClick={() => reject(v._id)} className="text-xs bg-red-50 text-red-700 hover:bg-red-100 px-3 py-1.5 rounded-lg">Reject</button>
                     </>
                   )}
-                  {!v.hidden && (
+                  {can('vacancies.moderate') && !v.hidden && (
                     <button onClick={() => hide(v._id)} className="text-xs bg-gray-100 text-gray-700 hover:bg-gray-200 px-3 py-1.5 rounded-lg">Hide</button>
                   )}
                 </div>

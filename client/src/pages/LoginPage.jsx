@@ -20,7 +20,7 @@ export default function LoginPage() {
     try {
       const { data } = await api.post('/auth/login', form)
       login(data.token, data.user)
-      navigate('/app/feed')
+      navigate(data.user?.role === 'admin' ? '/admin/dashboard' : '/app/feed')
     } catch (e) {
       setError(e.response?.data?.error || 'Ошибка входа')
     } finally {
@@ -40,7 +40,7 @@ export default function LoginPage() {
         try {
           const { data } = await api.post('/auth/google', { idToken: response.credential })
           login(data.token, data.user)
-          navigate('/app/feed')
+          navigate(data.user?.role === 'admin' ? '/admin/dashboard' : '/app/feed')
         } catch (e) {
           setError(e.response?.data?.error || 'Ошибка входа через Google')
         } finally {

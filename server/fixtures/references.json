@@ -1,0 +1,18 @@
+[
+  { "type": "city", "label": "Бишкек", "value": "bishkek", "sortOrder": 1 },
+  { "type": "city", "label": "Ош", "value": "osh", "sortOrder": 2 },
+  { "type": "city", "label": "Каракол", "value": "karakol", "sortOrder": 3 },
+  { "type": "city", "label": "Джалал-Абад", "value": "jalal-abad", "sortOrder": 4 },
+  { "type": "skill", "label": "React", "value": "react", "sortOrder": 1 },
+  { "type": "skill", "label": "Python", "value": "python", "sortOrder": 2 },
+  { "type": "skill", "label": "Sales", "value": "sales", "sortOrder": 3 },
+  { "type": "category", "label": "IT", "value": "it", "sortOrder": 1 },
+  { "type": "category", "label": "Банки", "value": "banking", "sortOrder": 2 },
+  { "type": "category", "label": "Туризм", "value": "tourism", "sortOrder": 3 },
+  { "type": "specialization", "label": "Frontend", "value": "frontend", "sortOrder": 1 },
+  { "type": "specialization", "label": "Backend", "value": "backend", "sortOrder": 2 },
+  { "type": "employment_type", "label": "Полная занятость", "value": "full_time", "sortOrder": 1 },
+  { "type": "employment_type", "label": "Частичная", "value": "part_time", "sortOrder": 2 },
+  { "type": "schedule", "label": "5/2", "value": "5/2", "sortOrder": 1 },
+  { "type": "schedule", "label": "Гибкий", "value": "flexible", "sortOrder": 2 }
+]

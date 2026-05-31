@@ -13,12 +13,33 @@ const Notification = require('../models/Notification');
 const { requireAdmin } = require('../middleware/adminAuth');
 const { logAudit } = require('../utils/audit');
 const { buildVacancyFilter, buildVacancySort } = require('../utils/vacancyQuery');
+const { getPermissionsForRole, filterNavForRole, ROLE_LABELS } = require('../utils/adminNav');
 
 function asObjectId(id) {
   if (!id) return null;
   if (!mongoose.Types.ObjectId.isValid(String(id))) return null;
   return new mongoose.Types.ObjectId(String(id));
 }
+
+// Current admin session (permissions + nav)
+router.get('/me', ...requireAdmin(), async (req, res) => {
+  try {
+    const adminRole = req.adminUser.adminRole;
+    res.json({
+      user: {
+        _id: req.adminUser._id,
+        name: req.adminUser.name,
+        email: req.adminUser.email,
+        adminRole,
+        adminRoleLabel: ROLE_LABELS[adminRole] || adminRole,
+      },
+      permissions: getPermissionsForRole(adminRole),
+      nav: filterNavForRole(adminRole),
+    });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
 
 // Dashboard
 router.get('/dashboard', ...requireAdmin('dashboard.view'), async (req, res) => {
@@ -98,6 +119,38 @@ router.get('/users/:id', ...requireAdmin('users.view'), async (req, res) => {
     const user = await User.findById(req.params.id).select('-password');
     if (!user) return res.status(404).json({ error: 'Not found' });
     res.json(user);
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+router.get('/users/:id/activity', ...requireAdmin('users.view'), async (req, res) => {
+  try {
+    const userId = req.params.id;
+    const user = await User.findById(userId).select('-password');
+    if (!user) return res.status(404).json({ error: 'Not found' });
+
+    const oid = asObjectId(userId);
+    const [applicationsAsCandidate, applicationsAsEmployer, auditByActor, auditOnEntity, reportsByUser] = await Promise.all([
+      user.role === 'candidate'
+        ? Application.find({ candidate: userId }).populate('vacancy', 'title company').sort('-createdAt').limit(15)
+        : [],
+      user.role === 'employer'
+        ? Application.find({ employer: userId }).populate('vacancy', 'title').populate('candidate', 'name email').sort('-createdAt').limit(15)
+        : [],
+      AuditLog.find({ actor: userId }).sort('-createdAt').limit(20),
+      oid ? AuditLog.find({ entity: 'User', entityId: oid }).sort('-createdAt').limit(20) : [],
+      Report.find({ reporter: userId }).sort('-createdAt').limit(10),
+    ]);
+
+    res.json({
+      user,
+      applications: applicationsAsCandidate.length ? applicationsAsCandidate : applicationsAsEmployer,
+      audit: [...auditByActor, ...auditOnEntity]
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+        .slice(0, 25),
+      reports: reportsByUser,
+    });
   } catch (e) {
     res.status(500).json({ error: e.message });
   }
